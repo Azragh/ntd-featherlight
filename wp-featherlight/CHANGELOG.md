@@ -1,3 +1,8 @@
+## 1.3.9
+Fix for a notice with WooCommerce.
+
+- Fix: Build the GitHub update checker on `init`. Its update cron made WooCommerce translate its cron schedules before `init` ("Translation loading for the woocommerce domain was triggered too early", WordPress 6.7+)
+
 ## 1.3.8
 Keyboard accessibility fixes for the lightbox.
 

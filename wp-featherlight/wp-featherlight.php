@@ -3,7 +3,7 @@
  * Plugin Name:  WP Featherlight
  * Plugin URI:   https://github.com/Azragh/ntd-featherlight
  * Description:  An ultra lightweight jQuery lightbox for WordPress images and galleries. (NTD fork with PHP 8.2+ fixes)
- * Version:      1.3.8
+ * Version:      1.3.9
  * Author:       Cipher / Daniel Geiser (NTD fork)
  * Author URI:   https://www.new-time.ch/
  * License:      GPL-2.0+
@@ -58,19 +58,31 @@ function wp_featherlight() {
  */
 register_activation_hook( __FILE__, array( wp_featherlight(), 'activate' ) );
 
-// GitHub-Updates (PUC)
-// GitHub-Updates (PUC)
-if ( file_exists( __DIR__ . '/lib/plugin-update-checker/plugin-update-checker.php' ) ) {
-    require_once __DIR__ . '/lib/plugin-update-checker/plugin-update-checker.php';
+/**
+ * Check the releases of the NTD fork on GitHub for updates (Plugin Update Checker).
+ *
+ * Built on init: its update cron makes WordPress ask all plugins for their cron
+ * schedules, and plugins like WooCommerce translate those names. Translations must
+ * not load before init (notice since WordPress 6.7).
+ *
+ * @since  1.3.9
+ * @access public
+ * @return void
+ */
+function wp_featherlight_update_checker() {
+	if ( ! file_exists( __DIR__ . '/lib/plugin-update-checker/plugin-update-checker.php' ) ) {
+		return;
+	}
+	require_once __DIR__ . '/lib/plugin-update-checker/plugin-update-checker.php';
 
-    // Vollqualifizierter Aufruf (kein "use" nötig, kein Syntax-Fehler)
-    $ntd_fl_upd = \YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
-        'https://github.com/Azragh/ntd-featherlight',
-        __FILE__,
-        'wp-featherlight'
-    );
-    // Falls dein Default-Branch "main" ist:
-    $ntd_fl_upd->setBranch('main');
-    // Nutze das Release-Asset (wp-featherlight.zip)
-    $ntd_fl_upd->getVcsApi()->enableReleaseAssets();
+	$update_checker = \YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
+		'https://github.com/Azragh/ntd-featherlight',
+		__FILE__,
+		'wp-featherlight'
+	);
+	// -> default branch of the fork
+	$update_checker->setBranch( 'main' );
+	// -> install the release asset (wp-featherlight.zip, built by .github/workflows/release.yml)
+	$update_checker->getVcsApi()->enableReleaseAssets();
 }
+add_action( 'init', 'wp_featherlight_update_checker' );
