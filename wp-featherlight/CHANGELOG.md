@@ -1,3 +1,9 @@
+## 1.3.10
+Fix for the 1.3.9 package.
+
+- Fix: The 1.3.9 package bundled Plugin Update Checker 6.0, whose new namespace caused a fatal error. Pin the library to 5.7 in the release build
+- Fix: Skip the update checker instead of breaking the site if the bundled library has another major version
+
 ## 1.3.9
 Fix for a notice with WooCommerce.
 

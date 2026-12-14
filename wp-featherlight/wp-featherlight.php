@@ -3,7 +3,7 @@
  * Plugin Name:  WP Featherlight
  * Plugin URI:   https://github.com/Azragh/ntd-featherlight
  * Description:  An ultra lightweight jQuery lightbox for WordPress images and galleries. (NTD fork with PHP 8.2+ fixes)
- * Version:      1.3.9
+ * Version:      1.3.10
  * Author:       Cipher / Daniel Geiser (NTD fork)
  * Author URI:   https://www.new-time.ch/
  * License:      GPL-2.0+
@@ -74,6 +74,10 @@ function wp_featherlight_update_checker() {
 		return;
 	}
 	require_once __DIR__ . '/lib/plugin-update-checker/plugin-update-checker.php';
+	// -> a bundled library with another major version must not break the site
+	if ( ! class_exists( '\\YahnisElsts\\PluginUpdateChecker\\v5\\PucFactory' ) ) {
+		return;
+	}
 
 	$update_checker = \YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
 		'https://github.com/Azragh/ntd-featherlight',

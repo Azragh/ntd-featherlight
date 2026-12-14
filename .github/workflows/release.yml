@@ -47,7 +47,8 @@ jobs:
         run: |
           set -e
           mkdir -p dist/wp-featherlight/lib
-          git clone --depth=1 https://github.com/YahnisElsts/plugin-update-checker.git dist/wp-featherlight/lib/plugin-update-checker
+          # -> pinned: a new major version renames the namespace (v6.0: v5 -> v6) and breaks wp-featherlight.php
+          git clone --depth=1 --branch v5.7 https://github.com/YahnisElsts/plugin-update-checker.git dist/wp-featherlight/lib/plugin-update-checker
           rm -rf dist/wp-featherlight/lib/plugin-update-checker/.git
           
       - name: Create ZIP
